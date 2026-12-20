@@ -16,7 +16,9 @@ export function parse(
   let tree = parser
     .configure({
       strict: true,
-      dialect: dialect === "JSON5" ? "json5" : "json",
+      // The grammar only declares a `json5` dialect; plain JSON uses no dialect.
+      // (@lezer/lr >= 1.4.14 throws for unknown dialect names.)
+      dialect: dialect === "JSON5" ? "json5" : undefined,
     })
     .parse(input);
 
